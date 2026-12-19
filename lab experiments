@@ -317,3 +317,261 @@ git cherry-pick commit-id
 git cherry-pick start-commit^..end-commit
 
 END OF GIT LAB EXPERIMENTS
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 1
+mkdir experiment1
+cd experiment1
+
+git init
+
+echo "Hello Git" > hello.txt
+echo "This is my first Git experiment." >> hello.txt
+
+ls -la
+git status
+
+git add hello.txt
+git status
+
+git commit -m "Added hello.txt"
+
+git log --oneline
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 2
+mkdir experiment2
+cd experiment2
+
+git init
+git branch -M master
+
+echo "Project Management with Git" > project.txt
+
+git add project.txt
+git commit -m "Initial project commit"
+
+git branch feature-branch
+git branch
+
+git switch feature-branch
+
+echo "New feature developed in feature branch." > feature.txt
+
+git add feature.txt
+git commit -m "Added new feature"
+
+git switch master
+git merge feature-branch
+
+ls
+git log --oneline
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 3
+cd ~/git-lab/experiment2
+
+git switch master
+
+echo "Temporary modification." >> project.txt
+
+git status
+
+git stash
+
+git status
+git stash list
+
+git switch feature-branch
+
+git stash apply
+
+git status
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 4
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+ls
+
+git remote -v
+
+git status
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 5
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git fetch origin
+
+git branch -a
+
+git switch master
+
+git rebase origin/master
+
+git log --oneline --graph --all
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 6
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git branch
+
+git switch master
+
+git merge --no-ff feature-branch -m "Merged feature branch into master"
+
+git log --oneline --graph --all
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 7
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git log --oneline
+
+git tag v1.0
+
+git tag
+
+git show v1.0
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 8
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git log --oneline source-branch
+
+git switch master
+
+git cherry-pick START_COMMIT^..END_COMMIT
+
+git log --oneline
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 9
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git log --oneline
+
+git show COMMIT_ID
+
+git log -1 COMMIT_ID
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 10
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31"
+
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31" --oneline
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 11
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git log -5
+
+git log -5 --oneline
+# COMMON SETUP
+git --version || (sudo apt update && sudo apt install git -y)
+git config --global user.name "Spoorthi MY"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+git config --list
+mkdir -p ~/git-lab
+cd ~/git-lab
+
+# EXPERIMENT 12
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+
+cd Git--practical-
+
+git log --oneline
+
+git revert COMMIT_ID
+
+git log --oneline
+
+git status
