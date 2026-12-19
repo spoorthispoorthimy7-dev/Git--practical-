@@ -1,0 +1,319 @@
+GIT LAB EXPERIMENTS
+
+Project Management with Git (1BCSL307A)
+
+INITIAL SETUP (For Every Experiment)
+
+Open Ubuntu Terminal using Ctrl + Alt + T.
+
+git --version
+sudo apt update
+sudo apt install git
+git config --global user.name "Your Name"
+git config --global user.email "your_email@gmail.com"
+git config --list
+mkdir git-lab
+
+Note: Install Git only if it is not already installed. Create the git-lab directory only once.
+
+---
+
+EXPERIMENT 1
+
+Setting Up and Basic Commands
+
+cd ~/git-lab
+mkdir experiment1
+cd experiment1
+git init
+ls -la
+nano hello.txt
+
+Type inside the file:
+
+Hello Git
+This is my first Git experiment.
+
+Save using Ctrl+O, Enter, Ctrl+X.
+
+git status
+git add hello.txt
+git status
+git commit -m "Added hello.txt"
+git log --oneline
+
+Expected Result: Repository initialized, file added and changes committed successfully.
+
+---
+
+EXPERIMENT 2
+
+Creating and Managing Branches
+
+cd ~/git-lab
+mkdir experiment2
+cd experiment2
+git init
+git branch -M master
+nano project.txt
+
+Type:
+
+Project Management with Git
+
+Save and exit.
+
+git add project.txt
+git commit -m "Initial project commit"
+git branch feature-branch
+git branch
+git switch feature-branch
+nano feature.txt
+
+Type:
+
+New feature developed in feature branch.
+
+Save and exit.
+
+git add feature.txt
+git commit -m "Added new feature"
+git switch master
+git merge feature-branch
+ls
+
+Expected Result: Feature branch successfully merged into master.
+
+---
+
+EXPERIMENT 3
+
+Stash Changes, Switch Branches and Apply Stashed Changes
+
+cd ~/git-lab/experiment2
+nano project.txt
+
+Add:
+
+Temporary modification.
+
+Save and exit.
+
+git status
+git stash
+git status
+git stash list
+git switch feature-branch
+git stash apply
+git status
+
+Expected Result: Changes successfully stashed and restored.
+
+---
+
+EXPERIMENT 4
+
+Clone a Remote Git Repository
+
+cd ~/git-lab
+git clone https://github.com/spoorthispoorthimy7-dev/Git--practical-.git
+ls
+cd Git--practical-
+git remote -v
+git status
+
+Expected Result: Remote repository successfully cloned.
+
+---
+
+EXPERIMENT 5
+
+Fetch and Rebase
+
+cd ~/git-lab/Git--practical-
+git fetch origin
+git branch -a
+
+If the remote branch is master:
+
+git switch master
+git rebase origin/master
+
+If the remote branch is main:
+
+git switch main
+git rebase origin/main
+
+If using a separate development branch, switch to that branch before rebasing.
+
+git log --oneline --graph --all
+
+Expected Result: Latest remote changes fetched and local branch rebased.
+
+---
+
+EXPERIMENT 6
+
+Merge Feature Branch with Custom Commit Message
+
+cd ~/git-lab/Git--practical-
+git branch -a
+git switch master
+git merge --no-ff feature-branch -m "Merged feature branch into master"
+git log --oneline --graph --all
+
+Expected Result: Feature branch merged into master with a custom commit message.
+
+---
+
+EXPERIMENT 7
+
+Create Lightweight Git Tag
+
+cd ~/git-lab/Git--practical-
+git log --oneline
+git tag v1.0
+git tag
+git show v1.0
+
+Expected Result:
+
+v1.0
+
+Lightweight tag successfully created.
+
+---
+
+EXPERIMENT 8
+
+Cherry-Pick a Range of Commits
+
+cd ~/git-lab/Git--practical-
+git log --oneline source-branch
+git switch master
+git cherry-pick bbb2222^..ddd4444
+git log --oneline
+
+Expected Result: Selected commits successfully cherry-picked.
+
+Note: Replace bbb2222 and ddd4444 with actual commit IDs from the source branch.
+
+---
+
+EXPERIMENT 9
+
+Display Details of a Specific Commit
+
+cd ~/git-lab/Git--practical-
+git log --oneline
+git show abc1234
+git log -1 abc1234
+
+Expected Result: Commit ID, author, date and commit message displayed.
+
+Note: Replace abc1234 with an actual commit ID.
+
+---
+
+EXPERIMENT 10
+
+Display Commits by Author Between Dates
+
+cd ~/git-lab/Git--practical-
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31"
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31" --oneline
+
+Expected Result: Commits by JohnDoe within the specified date range displayed.
+
+---
+
+EXPERIMENT 11
+
+Display Last Five Commits
+
+cd ~/git-lab/Git--practical-
+git log -5
+git log -5 --oneline
+
+Expected Result: Last five commits displayed.
+
+---
+
+EXPERIMENT 12
+
+Undo Changes Using Git Revert
+
+cd ~/git-lab/Git--practical-
+git log --oneline
+git revert abc1234
+git log --oneline
+git status
+
+Expected Result: Changes introduced by the specified commit successfully undone.
+
+Note: Replace abc1234 with the actual commit ID.
+
+---
+
+IMPORTANT GIT COMMANDS
+
+Repository Commands
+
+git init
+git status
+git add filename
+git add .
+git commit -m "message"
+git log
+git log --oneline
+
+Branch Commands
+
+git branch
+git branch feature-branch
+git switch feature-branch
+git switch master
+git merge feature-branch
+
+Stash Commands
+
+git stash
+git stash list
+git stash apply
+git stash pop
+
+Remote Repository Commands
+
+git clone URL
+git remote -v
+git fetch origin
+git pull
+git push
+
+Rebase Commands
+
+git rebase origin/master
+
+Tag Commands
+
+git tag
+git tag v1.0
+git show v1.0
+
+History Commands
+
+git log
+git log --oneline
+git log -5
+git show commit-id
+
+Revert Commands
+
+git revert commit-id
+
+Cherry-Pick Commands
+
+git cherry-pick commit-id
+git cherry-pick start-commit^..end-commit
+
+END OF GIT LAB EXPERIMENTS
